@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: search-worker
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: search-worker
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.xpurt.common.event"
+
+search:
+  elasticsearch:
+    host: ${ELASTICSEARCH_HOST:localhost:9200}
+    index: jobs
+
+logging:
+  level:
+    com.xpurt: DEBUG
+

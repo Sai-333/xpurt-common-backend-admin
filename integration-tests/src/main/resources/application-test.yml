@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: integration-tests
+  
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    
+  kafka:
+    bootstrap-servers: ${spring.kafka.bootstrap-servers}
+    consumer:
+      group-id: test-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# Mock external services
+storage:
+  type: file
+  file:
+    base-path: /tmp/xpurt-test-storage
+
+email:
+  enabled: false
+  provider: mock
+
+sms:
+  enabled: false
+  provider: mock
+
+payment:
+  provider: mock
+  mock:
+    enabled: true
+
+logging:
+  level:
+    com.xpurt: DEBUG
+    org.springframework.kafka: INFO
+    org.testcontainers: INFO
+

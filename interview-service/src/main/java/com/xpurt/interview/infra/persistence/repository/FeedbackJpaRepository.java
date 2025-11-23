@@ -1,0 +1,15 @@
+package com.xpurt.interview.infra.persistence.repository;
+
+import com.xpurt.interview.infra.persistence.entity.FeedbackEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public interface FeedbackJpaRepository extends JpaRepository<FeedbackEntity, UUID> {
+    List<FeedbackEntity> findByInterviewId(UUID interviewId);
+    List<FeedbackEntity> findByInterviewerId(UUID interviewerId);
+}
+

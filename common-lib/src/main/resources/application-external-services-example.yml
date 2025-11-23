@@ -1,0 +1,80 @@
+# Example configuration for all external services
+# All services default to mock/local implementations for development
+
+# SMS Service
+sms:
+  type: mock  # Options: mock, twilio, aws-sns
+  # For Twilio (when ready):
+  # twilio:
+  #   account-sid: your-account-sid
+  #   auth-token: your-auth-token
+  #   from-number: +1234567890
+
+# Resume Parser
+resume:
+  parser:
+    type: mock  # Options: mock, affinda, sovren
+    # For Affinda (when ready):
+    # affinda:
+    #   api-key: your-api-key
+
+# Video Conferencing
+video:
+  type: mock  # Options: mock, zoom, google-meet, daily
+  mock:
+    base-url: http://localhost:8080/meetings
+  # For Zoom (when ready):
+  # zoom:
+  #   api-key: your-api-key
+  #   api-secret: your-api-secret
+
+# Calendar Integration
+calendar:
+  type: mock  # Options: mock, google, microsoft
+  # For Google Calendar (when ready):
+  # google:
+  #   client-id: your-client-id
+  #   client-secret: your-client-secret
+  #   refresh-token: your-refresh-token
+
+# Document Generation
+document:
+  type: local  # Options: local, docraptor, puppeteer
+  # For DocRaptor (when ready):
+  # docraptor:
+  #   api-key: your-api-key
+
+# File Storage (already configured)
+storage:
+  type: file  # Options: file, s3
+  file:
+    base-path: ./storage
+    base-url: http://localhost:8080/files
+  # s3:
+  #   bucket: xpurt-resumes
+  #   access-key: your-access-key
+  #   secret-key: your-secret-key
+  #   region: us-east-1
+
+# Email (already configured)
+email:
+  sendgrid:
+    api-key: ${SENDGRID_API_KEY:}
+    from: ${SENDGRID_FROM_EMAIL:noreply@xpurt.com}
+
+# Payment (already configured)
+payment:
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:}
+
+# Search (already configured)
+search:
+  elasticsearch:
+    host: ${ELASTICSEARCH_HOST:localhost:9200}
+    index: jobs
+
+# Push Notifications (already configured)
+push:
+  fcm:
+    server-key: ${FCM_SERVER_KEY:}
+

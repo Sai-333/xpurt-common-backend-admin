@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: interview-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/xpurt_test_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+
+server:
+  port: 8089
+
+logging:
+  level:
+    com.xpurt: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET:change-this-secret-key-in-production-min-256-bits-required-for-hmac-sha}

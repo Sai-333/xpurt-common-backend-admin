@@ -1,0 +1,19 @@
+# Example configuration for file storage
+
+# Option 1: Local file storage (default)
+storage:
+  type: file
+  file:
+    base-path: ./storage
+    base-url: http://localhost:8080/files
+
+# Option 2: S3/MinIO storage
+# storage:
+#   type: s3
+#   s3:
+#     bucket: xpurt-resumes
+#     access-key: your-access-key
+#     secret-key: your-secret-key
+#     region: us-east-1
+#     endpoint: http://localhost:9000  # For MinIO, leave empty for AWS S3
+

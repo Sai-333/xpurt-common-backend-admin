@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/xpurt_test_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service
+
+email:
+  sendgrid:
+    api-key: ${SENDGRID_API_KEY:}
+    from: ${SENDGRID_FROM_EMAIL:noreply@xpurt.com}
+
+push:
+  fcm:
+    server-key: ${FCM_SERVER_KEY:}
+
+server:
+  port: 8091
+
+logging:
+  level:
+    com.xpurt: DEBUG
+
+jwt:
+  secret: ${JWT_SECRET:change-this-secret-key-in-production-min-256-bits-required-for-hmac-sha}
