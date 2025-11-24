@@ -11,7 +11,7 @@ The payment service is mocked using `StripePaymentService` which implements the 
 - **Mock Implementation**: `com.xpurt.common.infra.adapters.payment.StripePaymentService`
 
 ### Methods
-
+### hello
 #### 1. processPayment()
 
 **Request:**
